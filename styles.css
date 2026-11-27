@@ -4,6 +4,7 @@
   --ok:#1e7a46; --ok-bg:#e9f5ee; --bad:#b03a2e; --bad-bg:#fbeae8; --mid:#8a5f0d; --mid-bg:#fdf6e0;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
 h1{margin:0 0 6px;font-size:25px}
 h2{font-size:17px;color:var(--accent);margin:20px 0 8px}
@@ -23,9 +24,9 @@ h2:first-child{margin-top:0}
 .gate-subtitle{font-size:18px;font-weight:700;color:var(--accent);margin:2px 0 0}
 .gate-body{padding:22px 36px 28px}
 .gate-intro{color:var(--muted);font-size:14.5px;margin:0 0 16px}
-.gate-sections{display:flex;flex-direction:column;gap:12px}
-.gate-section{background:#fbfcfd;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:13px 18px 15px}
-.gate-section h3{font-size:14.5px;color:var(--accent);margin:0 0 4px;letter-spacing:.01em}
+.gate-sections{display:flex;flex-direction:column;gap:18px}
+.gate-section{margin:0}
+.gate-section h3{font-size:16px;color:var(--accent);margin:0 0 5px;letter-spacing:.01em}
 .gate-section p{margin:0;font-size:14.5px}
 .gate-actions{display:flex;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
 .gate-actions .btn-primary{padding:12px 30px}

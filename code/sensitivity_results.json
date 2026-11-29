@@ -1,0 +1,607 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4"
+  },
+  "baseline_calibration": {
+    "KT": 1.0872937462957295,
+    "KD": 0.2903238831856165
+  },
+  "item2_calibration": {
+    "baseline_target_0.38_from_v6_results": {
+      "KT": 1.0872937462957295,
+      "KD": 0.2903238831856165,
+      "boundaries": {
+        "sufficiency_abl180_15": 30.811741890356178,
+        "futility_maximal_15": 37.54475437154955,
+        "sufficiency_abl180_18": 41.82582895470054,
+        "futility_maximal_18": 48.99290075100456
+      }
+    },
+    "target_0.25": {
+      "KT": 0.8900008287496557,
+      "KD": 0.44667996435450896,
+      "rows": [
+        {
+          "distal_stenosis_factor": 1.0,
+          "emergent_distal_share_pct": 11.974484878070811,
+          "abl180": 11.592527961730958,
+          "maximal_abl360_visco360": 10.698029136657714
+        },
+        {
+          "distal_stenosis_factor": 0.6,
+          "emergent_distal_share_pct": 18.335880318223914,
+          "abl180": 12.781582832336426,
+          "maximal_abl360_visco360": 11.623859596252439
+        },
+        {
+          "distal_stenosis_factor": 0.45,
+          "emergent_distal_share_pct": 22.95435348004335,
+          "abl180": 13.71998462677002,
+          "maximal_abl360_visco360": 12.376399040222168
+        },
+        {
+          "distal_stenosis_factor": 0.32,
+          "emergent_distal_share_pct": 29.416816077841325,
+          "abl180": 15.178839683532717,
+          "maximal_abl360_visco360": 13.564293479919435
+        },
+        {
+          "distal_stenosis_factor": 0.22,
+          "emergent_distal_share_pct": 37.46894959148349,
+          "abl180": 17.35986957550049,
+          "maximal_abl360_visco360": 15.35039005279541
+        },
+        {
+          "distal_stenosis_factor": 0.15,
+          "emergent_distal_share_pct": 46.44515371893898,
+          "abl180": 20.303882789611812,
+          "maximal_abl360_visco360": 17.84473628997803
+        }
+      ],
+      "boundaries": {
+        "sufficiency_abl180_15": 28.624588803120226,
+        "futility_maximal_15": 35.88931076914491,
+        "sufficiency_abl180_18": 39.42068721649167,
+        "futility_maximal_18": {
+          "crossing": null,
+          "note": "below target at highest share 46.4"
+        }
+      }
+    },
+    "target_0.5": {
+      "KT": 1.3676300090591595,
+      "KD": 0.21852468650954152,
+      "rows": [
+        {
+          "distal_stenosis_factor": 1.0,
+          "emergent_distal_share_pct": 24.069883554515688,
+          "abl180": 13.26954402923584,
+          "maximal_abl360_visco360": 12.021887397766113
+        },
+        {
+          "distal_stenosis_factor": 0.6,
+          "emergent_distal_share_pct": 34.35955524578734,
+          "abl180": 15.407637977600098,
+          "maximal_abl360_visco360": 13.745320701599123
+        },
+        {
+          "distal_stenosis_factor": 0.45,
+          "emergent_distal_share_pct": 40.84748316796564,
+          "abl180": 17.088908958435063,
+          "maximal_abl360_visco360": 15.103218269348146
+        },
+        {
+          "distal_stenosis_factor": 0.32,
+          "emergent_distal_share_pct": 48.96653354264055,
+          "abl180": 19.59834079742432,
+          "maximal_abl360_visco360": 17.172073173522946
+        },
+        {
+          "distal_stenosis_factor": 0.22,
+          "emergent_distal_share_pct": 57.93943179791724,
+          "abl180": 23.25041027069092,
+          "maximal_abl360_visco360": 20.122081947326663
+        },
+        {
+          "distal_stenosis_factor": 0.15,
+          "emergent_distal_share_pct": 66.57359564759399,
+          "abl180": 28.31607799530029,
+          "maximal_abl360_visco360": 23.94744243621826
+        }
+      ],
+      "boundaries": {
+        "sufficiency_abl180_15": 32.397779449355234,
+        "futility_maximal_15": 40.354314384334295,
+        "sufficiency_abl180_18": 43.79523968697122,
+        "futility_maximal_18": 51.48479831621068
+      }
+    }
+  },
+  "_time_item2_calibration_s": 92.61969709396362,
+  "item3_bias_shift": {
+    "method": "uniform shift added to every postoperative IOP in the saved v6 distal sweep; arithmetic only, no model solves",
+    "unshifted_boundaries": {
+      "sufficiency_abl180_15": 30.811741890356178,
+      "futility_maximal_15": 37.54475437154955,
+      "sufficiency_abl180_18": 41.82582895470054,
+      "futility_maximal_18": 48.99290075100456
+    },
+    "shift_plus_2.46": {
+      "sufficiency_abl180_15": 19.25512103304156,
+      "futility_maximal_15": 25.192193299767595,
+      "sufficiency_abl180_18": 33.060980521632494,
+      "futility_maximal_18": 39.979491109626494
+    },
+    "shift_plus_4.92": {
+      "sufficiency_abl180_15": {
+        "crossing": null,
+        "note": "above target at lowest share 18.6"
+      },
+      "futility_maximal_15": {
+        "crossing": null,
+        "note": "above target at lowest share 18.6"
+      },
+      "sufficiency_abl180_18": 21.935647992631715,
+      "futility_maximal_18": 28.28210281930283
+    }
+  },
+  "_time_item3_bias_shift_s": 0.010703802108764648,
+  "item4_sector_coupling": {
+    "baffles_on_factor_0.12": {
+      "lambda": {
+        "lambda_deg_median": 97.35273917933216,
+        "n_fittable": 2
+      },
+      "sector": {
+        "A_high_TM_patent_distal": {
+          "clearing_vs_control": 0.8410897563529235,
+          "reflux_vs_control": 0.6680862400598522,
+          "hyperemia_present": false,
+          "reflux_present": true
+        },
+        "B_normal_reference": {
+          "clearing_vs_control": 1.0,
+          "reflux_vs_control": 1.0,
+          "hyperemia_present": false,
+          "reflux_present": true
+        },
+        "C_stenotic_CC": {
+          "clearing_vs_control": 0.2692315797931101,
+          "reflux_vs_control": 0.4983256922786664,
+          "hyperemia_present": true,
+          "reflux_present": false
+        },
+        "D_raised_distal_EVP": {
+          "clearing_vs_control": 0.8628297267001159,
+          "reflux_vs_control": 1.3753800015349003,
+          "hyperemia_present": false,
+          "reflux_present": true
+        }
+      }
+    },
+    "baffles_on_factor_0.02": {
+      "lambda": {
+        "lambda_deg_median": 141.68653952781065,
+        "n_fittable": 4
+      },
+      "sector": {
+        "A_high_TM_patent_distal": {
+          "clearing_vs_control": 0.8386119812400128,
+          "reflux_vs_control": 0.6174168239712752,
+          "hyperemia_present": false,
+          "reflux_present": true
+        },
+        "B_normal_reference": {
+          "clearing_vs_control": 1.0,
+          "reflux_vs_control": 1.0,
+          "hyperemia_present": false,
+          "reflux_present": true
+        },
+        "C_stenotic_CC": {
+          "clearing_vs_control": 0.2668477396581833,
+          "reflux_vs_control": 0.5103130494325361,
+          "hyperemia_present": true,
+          "reflux_present": true
+        },
+        "D_raised_distal_EVP": {
+          "clearing_vs_control": 0.8828585971377652,
+          "reflux_vs_control": 1.3282423634238263,
+          "hyperemia_present": false,
+          "reflux_present": true
+        }
+      }
+    },
+    "canal_height_x0.65": {
+      "lambda": {
+        "lambda_deg_median": 376.06045905930466,
+        "n_fittable": 2
+      },
+      "sector": {
+        "A_high_TM_patent_distal": {
+          "clearing_vs_control": 0.8188218179915143,
+          "reflux_vs_control": 0.5952102650092128,
+          "hyperemia_present": false,
+          "reflux_present": true
+        },
+        "B_normal_reference": {
+          "clearing_vs_control": 1.0,
+          "reflux_vs_control": 1.0,
+          "hyperemia_present": false,
+          "reflux_present": true
+        },
+        "C_stenotic_CC": {
+          "clearing_vs_control": 0.2803010376492571,
+          "reflux_vs_control": 0.5195203767742006,
+          "hyperemia_present": true,
+          "reflux_present": true
+        },
+        "D_raised_distal_EVP": {
+          "clearing_vs_control": 0.8811256315465869,
+          "reflux_vs_control": 1.296972579377711,
+          "hyperemia_present": false,
+          "reflux_present": true
+        }
+      }
+    }
+  },
+  "_time_item4_sector_coupling_s": 20.0186870098114,
+  "item5_tornado": {
+    "reference_distal_factor": 0.45,
+    "base": {
+      "abl180": 15.609552955627441,
+      "visco_benefit": 0.7130847930908164,
+      "maximal": 13.643202781677246
+    },
+    "note": "One-at-a-time variation around the reference operating point; TM factor held at the value fitted under baseline constants except where the varied parameter is the TM factor's own inputs. Not a variance-based (Sobol) analysis.",
+    "variants": [
+      {
+        "parameter": "inflow_ul_min_tm_factor_fixed",
+        "low_setting": "1.92",
+        "high_setting": "2.88",
+        "low": {
+          "abl180": 13.905460166931155,
+          "visco_benefit": 0.5250949859619158,
+          "maximal": 12.381040763854982
+        },
+        "high": {
+          "abl180": 17.32350940704346,
+          "visco_benefit": 0.905329513549809,
+          "maximal": 14.90555820465088
+        },
+        "range_abl180": 3.418049240112305,
+        "range_visco_benefit": 0.3802345275878931,
+        "range_maximal": 2.524517440795899
+      },
+      {
+        "parameter": "distal_stenosis_factor",
+        "low_setting": "0.32",
+        "high_setting": "0.60",
+        "low": {
+          "abl180": 17.611876487731934,
+          "visco_benefit": 0.8312553405761776,
+          "maximal": 15.274188423156739
+        },
+        "high": {
+          "abl180": 14.307356071472169,
+          "visco_benefit": 0.6117404937744144,
+          "maximal": 12.595913887023926
+        },
+        "range_abl180": 3.3045204162597646,
+        "range_visco_benefit": 0.21951484680176314,
+        "range_maximal": 2.678274536132813
+      },
+      {
+        "parameter": "kd_scalar",
+        "low_setting": "x0.75",
+        "high_setting": "x1.25",
+        "low": {
+          "abl180": 17.260846138000495,
+          "visco_benefit": 0.8132686614990305,
+          "maximal": 14.987755393981935
+        },
+        "high": {
+          "abl180": 14.573288154602052,
+          "visco_benefit": 0.6345623016357429,
+          "maximal": 12.808079338073732
+        },
+        "range_abl180": 2.6875579833984435,
+        "range_visco_benefit": 0.17870635986328764,
+        "range_maximal": 2.179676055908203
+      },
+      {
+        "parameter": "evp_mmhg_tm_factor_fixed",
+        "low_setting": "8",
+        "high_setting": "10",
+        "low": {
+          "abl180": 14.657283210754397,
+          "visco_benefit": 0.7184719085693363,
+          "maximal": 12.711512184143068
+        },
+        "high": {
+          "abl180": 16.56188831329346,
+          "visco_benefit": 0.7079307556152301,
+          "maximal": 14.57479076385498
+        },
+        "range_abl180": 1.9046051025390618,
+        "range_visco_benefit": 0.010541152954106181,
+        "range_maximal": 1.8632785797119116
+      },
+      {
+        "parameter": "ablation_tm_mult",
+        "low_setting": "25",
+        "high_setting": "100",
+        "low": {
+          "abl180": 16.389749336242673,
+          "visco_benefit": 0.751572418212886,
+          "maximal": 14.345456886291506
+        },
+        "high": {
+          "abl180": 14.710219001770023,
+          "visco_benefit": 0.6129009246826165,
+          "maximal": 12.695904350280761
+        },
+        "range_abl180": 1.6795303344726502,
+        "range_visco_benefit": 0.13867149353026953,
+        "range_maximal": 1.649552536010745
+      },
+      {
+        "parameter": "h0_um",
+        "low_setting": "11",
+        "high_setting": "17",
+        "low": {
+          "abl180": 15.930605506896976,
+          "visco_benefit": 0.7183067321777372,
+          "maximal": 13.65538730621338
+        },
+        "high": {
+          "abl180": 15.334917640686035,
+          "visco_benefit": 0.643652343749995,
+          "maximal": 13.637594032287597
+        },
+        "range_abl180": 0.595687866210941,
+        "range_visco_benefit": 0.07465438842774219,
+        "range_maximal": 0.01779327392578267
+      },
+      {
+        "parameter": "e_sc_mmhg",
+        "low_setting": "21",
+        "high_setting": "35",
+        "low": {
+          "abl180": 15.637403297424317,
+          "visco_benefit": 0.7237220764160153,
+          "maximal": 13.643396186828612
+        },
+        "high": {
+          "abl180": 15.593306922912598,
+          "visco_benefit": 0.7068958282470668,
+          "maximal": 13.643009376525878
+        },
+        "range_abl180": 0.044096374511719105,
+        "range_visco_benefit": 0.01682624816894851,
+        "range_maximal": 0.00038681030273401973
+      },
+      {
+        "parameter": "visco_h_mult",
+        "low_setting": "1.25",
+        "high_setting": "2.0",
+        "low": {
+          "abl180": 15.609552955627441,
+          "visco_benefit": 0.4334209442138661,
+          "maximal": 13.653840065002443
+        },
+        "high": {
+          "abl180": 15.609552955627441,
+          "visco_benefit": 0.9714740753173778,
+          "maximal": 13.636240196228028
+        },
+        "range_abl180": 0.0,
+        "range_visco_benefit": 0.5380531311035117,
+        "range_maximal": 0.017599868774414773
+      },
+      {
+        "parameter": "visco_cc_mult",
+        "low_setting": "1.0",
+        "high_setting": "1.6",
+        "low": {
+          "abl180": 15.609552955627441,
+          "visco_benefit": 0.5960746765136697,
+          "maximal": 13.748801994323731
+        },
+        "high": {
+          "abl180": 15.609552955627441,
+          "visco_benefit": 0.8008907318115224,
+          "maximal": 13.564100074768067
+        },
+        "range_abl180": 0.0,
+        "range_visco_benefit": 0.20481605529785263,
+        "range_maximal": 0.18470191955566406
+      }
+    ]
+  },
+  "_time_item5_tornado_s": 12.295193433761597,
+  "item1_viscodilation": {
+    "h_vals": [
+      1.0,
+      1.25,
+      1.55,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "cc_vals": [
+      1.0,
+      1.28,
+      1.6,
+      2.0
+    ],
+    "levels": [
+      {
+        "distal_stenosis_factor": 1.0,
+        "emergent_distal_share_pct": 18.23347162725518,
+        "abl180_median": 12.493602561950684,
+        "benefit_grid_mmHg": {
+          "H1.0_CC1.0": 0.0,
+          "H1.0_CC1.28": 0.044096374511719105,
+          "H1.0_CC1.6": 0.07832908630371094,
+          "H1.0_CC2.0": 0.10792007446289098,
+          "H1.25_CC1.0": 0.15375709533691406,
+          "H1.25_CC1.28": 0.1935985565185554,
+          "H1.25_CC1.6": 0.22396316528320348,
+          "H1.25_CC2.0": 0.2502662658691399,
+          "H1.55_CC1.0": 0.29358901977539276,
+          "H1.55_CC1.28": 0.3351711273193363,
+          "H1.55_CC1.6": 0.3672763824462919,
+          "H1.55_CC2.0": 0.3945465087890625,
+          "H2.0_CC1.0": 0.42916603088379013,
+          "H2.0_CC1.28": 0.47345581054687536,
+          "H2.0_CC1.6": 0.5074951171875011,
+          "H2.0_CC2.0": 0.5366992950439471,
+          "H3.0_CC1.0": 0.5593276977539094,
+          "H3.0_CC1.28": 0.6069053649902365,
+          "H3.0_CC1.6": 0.64384574890137,
+          "H3.0_CC2.0": 0.675370788574222,
+          "H5.0_CC1.0": 0.5761539459228526,
+          "H5.0_CC1.28": 0.6243118286132816,
+          "H5.0_CC1.6": 0.6616390228271509,
+          "H5.0_CC2.0": 0.6935508728027351
+        },
+        "yuan_sustained_H5_benefit_mmHg": {
+          "7mm_CC1.0": 0.015279006958010655,
+          "7mm_CC1.28": 0.02862396240234588,
+          "15mm_CC1.0": 0.04370956420898331,
+          "15mm_CC1.28": 0.06479072570801137
+        },
+        "max_grid_benefit": 0.6935508728027351,
+        "any_grid_ge_1.5": false,
+        "max_yuan_benefit": 0.06479072570801137,
+        "any_yuan_ge_1.5": false
+      },
+      {
+        "distal_stenosis_factor": 0.45,
+        "emergent_distal_share_pct": 32.84893475014285,
+        "abl180_median": 15.534511756896974,
+        "benefit_grid_mmHg": {
+          "H1.0_CC1.0": 0.0,
+          "H1.0_CC1.28": 0.09090042114257812,
+          "H1.0_CC1.6": 0.16207351684570348,
+          "H1.0_CC2.0": 0.22415657043457138,
+          "H1.25_CC1.0": 0.2297653198242191,
+          "H1.25_CC1.28": 0.3202789306640632,
+          "H1.25_CC1.6": 0.3899047851562507,
+          "H1.25_CC2.0": 0.44966697692870916,
+          "H1.55_CC1.0": 0.41910896301269673,
+          "H1.55_CC1.28": 0.5138774871826168,
+          "H1.55_CC1.6": 0.5869846343994141,
+          "H1.55_CC2.0": 0.6498413085937464,
+          "H2.0_CC1.0": 0.5829231262207024,
+          "H2.0_CC1.28": 0.6821399688720682,
+          "H2.0_CC1.6": 0.758921813964843,
+          "H2.0_CC2.0": 0.8246795654296868,
+          "H3.0_CC1.0": 0.7235286712646474,
+          "H3.0_CC1.28": 0.8271938323974588,
+          "H3.0_CC1.6": 0.9072635650634755,
+          "H3.0_CC2.0": 0.9763092041015646,
+          "H5.0_CC1.0": 0.7411285400390639,
+          "H5.0_CC1.28": 0.8453739166259737,
+          "H5.0_CC1.6": 0.9258304595947262,
+          "H5.0_CC2.0": 0.9952629089355458
+        },
+        "yuan_sustained_H5_benefit_mmHg": {
+          "7mm_CC1.0": 0.012184524536131391,
+          "7mm_CC1.28": 0.03848762512207138,
+          "15mm_CC1.0": 0.03829421997070348,
+          "15mm_CC1.28": 0.07910270690917898
+        },
+        "max_grid_benefit": 0.9952629089355458,
+        "any_grid_ge_1.5": false,
+        "max_yuan_benefit": 0.07910270690917898,
+        "any_yuan_ge_1.5": false
+      },
+      {
+        "distal_stenosis_factor": 0.22,
+        "emergent_distal_share_pct": 49.385468906624986,
+        "abl180_median": 20.567494010925287,
+        "benefit_grid_mmHg": {
+          "H1.0_CC1.0": 0.0,
+          "H1.0_CC1.28": 0.17232398986816833,
+          "H1.0_CC1.6": 0.30596694946289205,
+          "H1.0_CC2.0": 0.42491111755370525,
+          "H1.25_CC1.0": 0.2732814788818345,
+          "H1.25_CC1.28": 0.4531482696533189,
+          "H1.25_CC1.6": 0.5920131683349581,
+          "H1.25_CC2.0": 0.7113441467285142,
+          "H1.55_CC1.0": 0.4817722320556612,
+          "H1.55_CC1.28": 0.667827987670897,
+          "H1.55_CC1.6": 0.8117214202880874,
+          "H1.55_CC2.0": 0.9355007171630874,
+          "H2.0_CC1.0": 0.6504215240478501,
+          "H2.0_CC1.28": 0.8418926239013658,
+          "H2.0_CC1.6": 0.9902343749999929,
+          "H2.0_CC2.0": 1.1178817749023366,
+          "H3.0_CC1.0": 0.7873523712158246,
+          "H3.0_CC1.28": 0.9834651947021413,
+          "H3.0_CC1.6": 1.1356750488281193,
+          "H3.0_CC2.0": 1.266803741455071,
+          "H5.0_CC1.0": 0.8047588348388715,
+          "H5.0_CC1.28": 1.0014518737792955,
+          "H5.0_CC1.6": 1.1540485382080021,
+          "H5.0_CC2.0": 1.2855640411376967
+        },
+        "yuan_sustained_H5_benefit_mmHg": {
+          "7mm_CC1.0": 0.009670257568359375,
+          "7mm_CC1.28": 0.05531387329101278,
+          "15mm_CC1.0": 0.032878875732421875,
+          "15mm_CC1.28": 0.10753326416016051
+        },
+        "max_grid_benefit": 1.2855640411376967,
+        "any_grid_ge_1.5": false,
+        "max_yuan_benefit": 0.10753326416016051,
+        "any_yuan_ge_1.5": false
+      },
+      {
+        "distal_stenosis_factor": 0.15,
+        "emergent_distal_share_pct": 58.54586708485101,
+        "abl180_median": 24.666135978698726,
+        "benefit_grid_mmHg": {
+          "H1.0_CC1.0": 0.0,
+          "H1.0_CC1.28": 0.24136962890624858,
+          "H1.0_CC1.6": 0.4280055999755845,
+          "H1.0_CC2.0": 0.5881450653076215,
+          "H1.25_CC1.0": 0.27792320251464986,
+          "H1.25_CC1.28": 0.5278026580810504,
+          "H1.25_CC1.6": 0.721207809448245,
+          "H1.25_CC2.0": 0.887923049926755,
+          "H1.55_CC1.0": 0.4833194732665973,
+          "H1.55_CC1.28": 0.740161514282228,
+          "H1.55_CC1.6": 0.9391754150390597,
+          "H1.55_CC2.0": 1.1107257843017564,
+          "H2.0_CC1.0": 0.6459732055664062,
+          "H2.0_CC1.28": 0.9082305908203097,
+          "H2.0_CC1.6": 1.1118862152099638,
+          "H2.0_CC2.0": 1.2874980926513615,
+          "H3.0_CC1.0": 0.7757480621337862,
+          "H3.0_CC1.28": 1.0428405761718764,
+          "H3.0_CC1.6": 1.2501708984374957,
+          "H3.0_CC2.0": 1.4292640686035156,
+          "H5.0_CC1.0": 0.792574310302733,
+          "H5.0_CC1.28": 1.0600536346435518,
+          "H5.0_CC1.6": 1.2679641723632784,
+          "H5.0_CC2.0": 1.4476375579833984
+        },
+        "yuan_sustained_H5_benefit_mmHg": {
+          "7mm_CC1.0": 0.008703231811523438,
+          "7mm_CC1.28": 0.06827201843260866,
+          "15mm_CC1.0": 0.029784393310549717,
+          "15mm_CC1.28": 0.12919464111327272
+        },
+        "max_grid_benefit": 1.4476375579833984,
+        "any_grid_ge_1.5": false,
+        "max_yuan_benefit": 0.12919464111327272,
+        "any_yuan_ge_1.5": false
+      }
+    ]
+  },
+  "_time_item1_viscodilation_s": 91.91303896903992
+}

@@ -1,0 +1,181 @@
+{
+  "calibration": {
+    "KT": 1.0872937462957295,
+    "KD": 0.2903238831856165,
+    "healthy_facility_15": 0.28000373858239896,
+    "healthy_distal_share": 0.3799841063444025
+  },
+  "rosenquist": {
+    "7": {
+      "30": 44.32047643892302,
+      "120": 75.46884455536585
+    },
+    "7_facility": {
+      "30": 21.74881405456979,
+      "120": 52.33481160270203
+    },
+    "25": {
+      "30": 41.62196994695884,
+      "120": 74.90215091478376
+    },
+    "25_facility": {
+      "30": 19.438807499033572,
+      "120": 50.3662217568997
+    }
+  },
+  "toris": {
+    "1_stent": 68.87944608386547,
+    "2_stent": 108.17462867564522,
+    "hydrus": 106.44226321319749
+  },
+  "mesh_convergence_abl180_iop": {
+    "90": 12.295362281799317,
+    "180": 12.340232276916504,
+    "360": 12.363440895080567
+  },
+  "lambda_sc": {
+    "lambda_deg_median": 93.11042729613278,
+    "lambda_mm": 9.82832288125846,
+    "n_fittable": 2
+  },
+  "q1_sector_classification": {
+    "A_high_TM_patent_distal": {
+      "clearing_vs_control": 0.9160855278815245,
+      "reflux_vs_control": 0.780282552031431,
+      "hyperemia_present": false,
+      "reflux_present": true
+    },
+    "B_normal_reference": {
+      "clearing_vs_control": 1.0,
+      "reflux_vs_control": 1.0,
+      "hyperemia_present": false,
+      "reflux_present": true
+    },
+    "C_stenotic_CC": {
+      "clearing_vs_control": 0.22639979240370126,
+      "reflux_vs_control": 0.4711903642157825,
+      "hyperemia_present": true,
+      "reflux_present": false
+    },
+    "D_raised_distal_EVP": {
+      "clearing_vs_control": 0.924844909483467,
+      "reflux_vs_control": 1.2570439537071592,
+      "hyperemia_present": false,
+      "reflux_present": true
+    }
+  },
+  "q2_distal_sweep": [
+    {
+      "distal_stenosis_factor": 1.0,
+      "emergent_distal_share_pct": 18.554381833957958,
+      "abl180": 12.398834037780762,
+      "abl360": 11.553266716003417,
+      "abl180_visco360": 12.157657814025878,
+      "maximal_abl360_visco360": 11.455403709411621,
+      "visco_added_benefit_vs_abl180": 0.24117622375488423
+    },
+    {
+      "distal_stenosis_factor": 0.6,
+      "emergent_distal_share_pct": 27.071957302120385,
+      "abl180": 14.114724540710451,
+      "abl360": 12.974987983703612,
+      "abl180_visco360": 13.695615577697755,
+      "maximal_abl360_visco360": 12.847147178649903,
+      "visco_added_benefit_vs_abl180": 0.41910896301269673
+    },
+    {
+      "distal_stenosis_factor": 0.45,
+      "emergent_distal_share_pct": 32.85650567651906,
+      "abl180": 15.484033012390139,
+      "abl360": 14.11066303253174,
+      "abl180_visco360": 14.896468162536625,
+      "maximal_abl360_visco360": 13.960193824768067,
+      "visco_added_benefit_vs_abl180": 0.5875648498535142
+    },
+    {
+      "distal_stenosis_factor": 0.32,
+      "emergent_distal_share_pct": 40.63056112647651,
+      "abl180": 17.611876487731934,
+      "abl360": 15.868135643005374,
+      "abl180_visco360": 16.841543769836427,
+      "maximal_abl360_visco360": 15.684400749206542,
+      "visco_added_benefit_vs_abl180": 0.7703327178955064
+    },
+    {
+      "distal_stenosis_factor": 0.22,
+      "emergent_distal_share_pct": 49.73270110599991,
+      "abl180": 20.567494010925287,
+      "abl360": 18.432881355285645,
+      "abl180_visco360": 19.797548103332524,
+      "maximal_abl360_visco360": 18.204856681823735,
+      "visco_added_benefit_vs_abl180": 0.7699459075927635
+    },
+    {
+      "distal_stenosis_factor": 0.15,
+      "emergent_distal_share_pct": 59.0189283854284,
+      "abl180": 24.666135978698726,
+      "abl360": 21.865822792053223,
+      "abl180_visco360": 23.948989677429196,
+      "maximal_abl360_visco360": 21.586545753479008,
+      "visco_added_benefit_vs_abl180": 0.7171463012695298
+    }
+  ],
+  "staged_vs_maximal": {
+    "distal_factor_1.0": {
+      "emergent_distal_share_pct": 18.503405640748976,
+      "staged_final_iop_median": 12.63478832244873,
+      "maximal_iop_median": 11.441865348815917,
+      "staged_minus_maximal_median": 1.2053009033203104,
+      "staged_minus_maximal_max": 1.2490104675293008,
+      "mean_treated_degrees_staged": 180.0,
+      "treated_degrees_maximal": 720.0,
+      "fraction_eyes_stopping_at_stage1": 1.0
+    },
+    "distal_factor_0.45": {
+      "emergent_distal_share_pct": 32.879281760606816,
+      "staged_final_iop_median": 13.935824775695801,
+      "maximal_iop_median": 13.931569862365725,
+      "staged_minus_maximal_median": 0.0,
+      "staged_minus_maximal_max": 1.14167060852051,
+      "mean_treated_degrees_staged": 684.0,
+      "treated_degrees_maximal": 720.0,
+      "fraction_eyes_stopping_at_stage1": 0.0
+    },
+    "distal_factor_0.22": {
+      "emergent_distal_share_pct": 49.517921325576964,
+      "staged_final_iop_median": 18.15341091156006,
+      "maximal_iop_median": 18.15341091156006,
+      "staged_minus_maximal_median": 0.0,
+      "staged_minus_maximal_max": 0.0,
+      "mean_treated_degrees_staged": 720.0,
+      "treated_degrees_maximal": 720.0,
+      "fraction_eyes_stopping_at_stage1": 0.0
+    }
+  },
+  "q3_arc_width": {
+    "baffles_off": {
+      "contig_90": 14.23579616546631,
+      "contig_180": 12.49650363922119,
+      "contig_270": 11.803532981872559,
+      "contig_360": 11.490990257263183,
+      "split_2x90": 12.43674144744873,
+      "split_3x60": 12.167328071594238
+    },
+    "baffles_on": {
+      "contig_90": 14.460919761657719,
+      "contig_180": 12.613126945495605,
+      "contig_270": 11.868903923034667,
+      "contig_360": 11.515552711486817,
+      "split_2x90": 12.532670402526856,
+      "split_3x60": 12.301551246643067
+    },
+    "pas_penalty": {
+      "contig_90": NaN,
+      "contig_180": 12.556652641296386,
+      "contig_270": 12.051284980773925,
+      "contig_360": 12.036005973815918,
+      "split_2x90": NaN,
+      "split_3x60": NaN
+    }
+  }
+}

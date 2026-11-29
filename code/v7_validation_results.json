@@ -1,0 +1,619 @@
+{
+ "scope": "TM bypass / canaloplasty-type only (Kenny 2026-11-27); focal stent arms excluded",
+ "calibration": {
+  "kt": 1.0872937462957295,
+  "kd": 0.2903238831856165,
+  "v6_kt": 1.0872937462957295,
+  "v6_kd": 0.2903238831856165
+ },
+ "split": {
+  "N15": "development",
+  "V1": "confirmatory",
+  "V10": "development",
+  "V9": "confirmatory",
+  "N10": "development",
+  "N11": "confirmatory",
+  "N2": "development",
+  "N4": "confirmatory",
+  "N1": "development",
+  "N5": "confirmatory",
+  "V4": "development",
+  "N3": "confirmatory",
+  "N7": "development",
+  "V2": "confirmatory",
+  "V11": "confirmatory"
+ },
+ "rows": [
+  {
+   "arm_id": "C1",
+   "name": "HORIZON Phaco alone",
+   "class": "phaco alone",
+   "set": "calibration",
+   "subset": "calibration",
+   "months": 24,
+   "baseline": 25.4,
+   "observed": 20.1,
+   "pred_v6": 23.303306579589847,
+   "pred_v7": 23.018130683898928,
+   "pred_v7_noC2": 23.303306579589847,
+   "err_v6": 3.203306579589846,
+   "err_v7": 2.9181306838989265
+  },
+  {
+   "arm_id": "C2",
+   "name": "iStent inject pivotal Phaco alone",
+   "class": "phaco alone",
+   "set": "calibration",
+   "subset": "calibration",
+   "months": 24,
+   "baseline": 24.5,
+   "observed": 19.1,
+   "pred_v6": 22.544094657897954,
+   "pred_v7": 22.275938415527342,
+   "pred_v7_noC2": 22.544094657897954,
+   "err_v6": 3.4440946578979528,
+   "err_v7": 3.175938415527341
+  },
+  {
+   "arm_id": "V1",
+   "name": "GEMINI OMNI-360/180",
+   "class": "canaloplasty combo",
+   "set": "validation_original",
+   "subset": "confirmatory",
+   "months": 12,
+   "baseline": 23.8,
+   "observed": 15.6,
+   "pred_v6": 12.090352821350098,
+   "pred_v7": 12.071205711364748,
+   "pred_v7_noC2": 12.090352821350098,
+   "err_v6": -3.5096471786499013,
+   "err_v7": -3.528794288635252
+  },
+  {
+   "arm_id": "V2",
+   "name": "HORIZON Hydrus+Phaco",
+   "class": "scaffold",
+   "set": "validation_original",
+   "subset": "confirmatory",
+   "months": 24,
+   "baseline": 25.5,
+   "observed": 17.9,
+   "pred_v6": 11.200882530212404,
+   "pred_v7": 11.255422782897949,
+   "pred_v7_noC2": 11.261321640014648,
+   "err_v6": -6.699117469787595,
+   "err_v7": -6.64457721710205
+  },
+  {
+   "arm_id": "V4",
+   "name": "COMPARE Hydrus",
+   "class": "scaffold",
+   "set": "validation_original",
+   "subset": "development",
+   "months": 12,
+   "baseline": 27.5,
+   "observed": 17.3,
+   "pred_v6": 11.28714122772217,
+   "pred_v7": 11.336072731018067,
+   "pred_v7_noC2": 11.336072731018067,
+   "err_v6": -6.012858772277831,
+   "err_v7": -5.963927268981934
+  },
+  {
+   "arm_id": "V9",
+   "name": "ROMEO OMNI G1 (>18)",
+   "class": "canaloplasty combo",
+   "set": "validation_original",
+   "subset": "confirmatory",
+   "months": 12,
+   "baseline": 21.8,
+   "observed": 15.6,
+   "pred_v6": 11.91416072845459,
+   "pred_v7": 11.91416072845459,
+   "pred_v7_noC2": 11.91416072845459,
+   "err_v6": -3.68583927154541,
+   "err_v7": -3.68583927154541
+  },
+  {
+   "arm_id": "V10",
+   "name": "ROMEO OMNI G2 (<=18)",
+   "class": "canaloplasty combo",
+   "set": "validation_original",
+   "subset": "development",
+   "months": 12,
+   "baseline": 15.4,
+   "observed": 13.9,
+   "pred_v6": 11.179607963562013,
+   "pred_v7": 11.179607963562013,
+   "pred_v7_noC2": 11.179607963562013,
+   "err_v6": -2.720392036437987,
+   "err_v7": -2.720392036437987
+  },
+  {
+   "arm_id": "V11",
+   "name": "Sato 180 GATT",
+   "class": "trabeculotomy arc",
+   "set": "validation_original",
+   "subset": "confirmatory",
+   "months": 12,
+   "baseline": 22.0,
+   "observed": 15.5,
+   "pred_v6": 12.433163452148436,
+   "pred_v7": 12.433163452148436,
+   "pred_v7_noC2": 12.433163452148436,
+   "err_v6": -3.0668365478515636,
+   "err_v7": -3.0668365478515636
+  },
+  {
+   "arm_id": "N1",
+   "name": "HYDRUS II Hydrus+CS (12m)",
+   "class": "scaffold",
+   "set": "validation_new",
+   "subset": "development",
+   "months": 12,
+   "baseline": 26.3,
+   "observed": 16.6,
+   "pred_v6": 11.217708778381349,
+   "pred_v7": 11.268380928039551,
+   "pred_v7_noC2": 11.274473190307617,
+   "err_v6": -5.382291221618653,
+   "err_v7": -5.33161907196045
+  },
+  {
+   "arm_id": "N2",
+   "name": "HYDRUS II CS alone (12m)",
+   "class": "phaco alone",
+   "set": "validation_new",
+   "subset": "development",
+   "months": 12,
+   "baseline": 26.6,
+   "observed": 17.4,
+   "pred_v6": 24.295571708679198,
+   "pred_v7": 23.98293228149414,
+   "pred_v7_noC2": 24.295571708679198,
+   "err_v6": 6.895571708679199,
+   "err_v7": 6.582932281494141
+  },
+  {
+   "arm_id": "N3",
+   "name": "HYDRUS II Hydrus+CS (24m)",
+   "class": "scaffold",
+   "set": "validation_new",
+   "subset": "confirmatory",
+   "months": 24,
+   "baseline": 26.3,
+   "observed": 16.9,
+   "pred_v6": 11.217708778381349,
+   "pred_v7": 11.268380928039551,
+   "pred_v7_noC2": 11.274473190307617,
+   "err_v6": -5.68229122161865,
+   "err_v7": -5.631619071960447
+  },
+  {
+   "arm_id": "N4",
+   "name": "HYDRUS II CS alone (24m)",
+   "class": "phaco alone",
+   "set": "validation_new",
+   "subset": "confirmatory",
+   "months": 24,
+   "baseline": 26.6,
+   "observed": 19.2,
+   "pred_v6": 24.295571708679198,
+   "pred_v7": 23.98293228149414,
+   "pred_v7_noC2": 24.295571708679198,
+   "err_v6": 5.0955717086791985,
+   "err_v7": 4.782932281494141
+  },
+  {
+   "arm_id": "N5",
+   "name": "Ivantis head-to-head Hydrus+CE (12m)",
+   "class": "scaffold",
+   "set": "validation_new",
+   "subset": "confirmatory",
+   "months": 12,
+   "baseline": 25.6,
+   "observed": 16.9,
+   "pred_v6": 11.203009986877442,
+   "pred_v7": 11.25706672668457,
+   "pred_v7_noC2": 11.262965583801272,
+   "err_v6": -5.696990013122557,
+   "err_v7": -5.642933273315428
+  },
+  {
+   "arm_id": "N7",
+   "name": "Ivantis head-to-head Hydrus+CE (24m)",
+   "class": "scaffold",
+   "set": "validation_new",
+   "subset": "development",
+   "months": 24,
+   "baseline": 25.6,
+   "observed": 18.1,
+   "pred_v6": 11.203009986877442,
+   "pred_v7": 11.25706672668457,
+   "pred_v7_noC2": 11.262965583801272,
+   "err_v6": -6.89699001312256,
+   "err_v7": -6.842933273315431
+  },
+  {
+   "arm_id": "N10",
+   "name": "GEMINI 2 extension OMNI+phaco (24m)",
+   "class": "canaloplasty combo",
+   "set": "validation_new",
+   "subset": "development",
+   "months": 24,
+   "baseline": 23.1,
+   "observed": 16.7,
+   "pred_v6": 12.045386123657227,
+   "pred_v7": 12.026432418823243,
+   "pred_v7_noC2": 12.045386123657227,
+   "err_v6": -4.654613876342772,
+   "err_v7": -4.673567581176757
+  },
+  {
+   "arm_id": "N11",
+   "name": "GEMINI 2 extension OMNI+phaco (36m)",
+   "class": "canaloplasty combo",
+   "set": "validation_new",
+   "subset": "confirmatory",
+   "months": 36,
+   "baseline": 23.1,
+   "observed": 16.3,
+   "pred_v6": 12.045386123657227,
+   "pred_v7": 12.026432418823243,
+   "pred_v7_noC2": 12.045386123657227,
+   "err_v6": -4.254613876342773,
+   "err_v7": -4.273567581176758
+  },
+  {
+   "arm_id": "N15",
+   "name": "VENICE STREAMLINE+phaco (6m)",
+   "class": "canaloplasty combo",
+   "set": "validation_new",
+   "subset": "development",
+   "months": 6,
+   "baseline": 24.86,
+   "observed": 16.52,
+   "pred_v6": 22.46209087371826,
+   "pred_v7": 22.193064308166505,
+   "pred_v7_noC2": 22.46209087371826,
+   "err_v6": 5.942090873718261,
+   "err_v7": 5.673064308166506
+  }
+ ],
+ "v6": {
+  "all_inscope": {
+   "n": 15,
+   "bias": -2.688616480509439,
+   "rmse": 5.2511124644408484,
+   "sd": 4.668915850174016
+  },
+  "development": {
+   "n": 7,
+   "bias": -1.83278333391462,
+   "rmse": 5.6646184710963885,
+   "sd": 5.789381857016031
+  },
+  "confirmatory": {
+   "n": 8,
+   "bias": -3.4374704837799066,
+   "rmse": 4.860522280983366,
+   "sd": 3.6736083494612797
+  },
+  "calibration_arms": {
+   "n": 2,
+   "bias": 3.3237006187438993,
+   "rmse": 3.3258804139208626,
+   "sd": 0.1702628830005398
+  },
+  "by_class": {
+   "canaloplasty combo": {
+    "all": {
+     "n": 6,
+     "bias": -2.147169227600097,
+     "rmse": 4.250081975921638,
+     "sd": 4.017889163742749
+    },
+    "development": {
+     "n": 3,
+     "bias": -0.4776383463541662,
+     "rmse": 4.632292705248081,
+     "sd": 5.643137068668452
+    },
+    "confirmatory": {
+     "n": 3,
+     "bias": -3.816700108846028,
+     "rmse": 3.8299161736274807,
+     "sd": 0.38934209151094873
+    }
+   },
+   "phaco alone": {
+    "all": {
+     "n": 2,
+     "bias": 5.995571708679199,
+     "rmse": 6.062745262165845,
+     "sd": 1.272792206135786
+    },
+    "development": {
+     "n": 1,
+     "bias": 6.895571708679199,
+     "rmse": 6.895571708679199,
+     "sd": 0.0
+    },
+    "confirmatory": {
+     "n": 1,
+     "bias": 5.0955717086791985,
+     "rmse": 5.0955717086791985,
+     "sd": 0.0
+    }
+   },
+   "scaffold": {
+    "all": {
+     "n": 6,
+     "bias": -6.061756451924641,
+     "rmse": 6.087066949164979,
+     "sd": 0.6074465518874568
+    },
+    "development": {
+     "n": 3,
+     "bias": -6.097380002339681,
+     "rmse": 6.128947725093436,
+     "sd": 0.760878430496111
+    },
+    "confirmatory": {
+     "n": 3,
+     "bias": -6.026132901509601,
+     "rmse": 6.044896018154926,
+     "sd": 0.5828680686683373
+    }
+   },
+   "trabeculotomy arc": {
+    "all": {
+     "n": 1,
+     "bias": -3.0668365478515636,
+     "rmse": 3.0668365478515636,
+     "sd": 0.0
+    },
+    "development": null,
+    "confirmatory": {
+     "n": 1,
+     "bias": -3.0668365478515636,
+     "rmse": 3.0668365478515636,
+     "sd": 0.0
+    }
+   }
+  }
+ },
+ "v7": {
+  "all_inscope": {
+   "n": 15,
+   "bias": -2.731178507486978,
+   "rmse": 5.163158545359367,
+   "sd": 4.535440220178504
+  },
+  "development": {
+   "n": 7,
+   "bias": -1.8966346631731301,
+   "rmse": 5.54953986530567,
+   "sd": 5.63325228291007
+  },
+  "confirmatory": {
+   "n": 8,
+   "bias": -3.4614043712615965,
+   "rmse": 4.799626853353336,
+   "sd": 3.5544897500069754
+  },
+  "calibration_arms": {
+   "n": 2,
+   "bias": 3.0470345497131337,
+   "rmse": 3.0497599501874513,
+   "sd": 0.1822975952767734
+  },
+  "by_class": {
+   "canaloplasty combo": {
+    "all": {
+     "n": 6,
+     "bias": -2.201516075134276,
+     "rmse": 4.197769359044365,
+     "sd": 3.9152922592302777
+    },
+    "development": {
+     "n": 3,
+     "bias": -0.5736317698160794,
+     "rmse": 4.524983440571331,
+     "sd": 5.497238633637224
+    },
+    "confirmatory": {
+     "n": 3,
+     "bias": -3.829400380452473,
+     "rmse": 3.8427932609000335,
+     "sd": 0.39259286584672964
+    }
+   },
+   "phaco alone": {
+    "all": {
+     "n": 2,
+     "bias": 5.682932281494141,
+     "rmse": 5.753756974016907,
+     "sd": 1.272792206135786
+    },
+    "development": {
+     "n": 1,
+     "bias": 6.582932281494141,
+     "rmse": 6.582932281494141,
+     "sd": 0.0
+    },
+    "confirmatory": {
+     "n": 1,
+     "bias": 4.782932281494141,
+     "rmse": 4.782932281494141,
+     "sd": 0.0
+    }
+   },
+   "scaffold": {
+    "all": {
+     "n": 6,
+     "bias": -6.00960152943929,
+     "rmse": 6.035016733945826,
+     "sd": 0.6060855745193872
+    },
+    "development": {
+     "n": 3,
+     "bias": -6.046159871419271,
+     "rmse": 6.0778375041689,
+     "sd": 0.7590054706535547
+    },
+    "confirmatory": {
+     "n": 3,
+     "bias": -5.973043187459308,
+     "rmse": 5.991889954841478,
+     "sd": 0.5815930428695302
+    }
+   },
+   "trabeculotomy arc": {
+    "all": {
+     "n": 1,
+     "bias": -3.0668365478515636,
+     "rmse": 3.0668365478515636,
+     "sd": 0.0
+    },
+    "development": null,
+    "confirmatory": {
+     "n": 1,
+     "bias": -3.0668365478515636,
+     "rmse": 3.0668365478515636,
+     "sd": 0.0
+    }
+   }
+  }
+ },
+ "v7_noC2": {
+  "all_inscope": {
+   "n": 15,
+   "bias": -2.6657624384562166,
+   "rmse": 5.224735339985811,
+   "sd": 4.651217581905603
+  },
+  "development": {
+   "n": 7,
+   "bias": -1.8091188321794784,
+   "rmse": 5.639123794521441,
+   "sd": 5.768992453148993
+  },
+  "confirmatory": {
+   "n": 8,
+   "bias": -3.4153255939483635,
+   "rmse": 4.833087398390966,
+   "sd": 3.6558031969235385
+  },
+  "calibration_arms": {
+   "n": 2,
+   "bias": 3.3237006187438993,
+   "rmse": 3.3258804139208626,
+   "sd": 0.1702628830005398
+  },
+  "by_class": {
+   "canaloplasty combo": {
+    "all": {
+     "n": 6,
+     "bias": -2.147169227600097,
+     "rmse": 4.250081975921638,
+     "sd": 4.017889163742749
+    },
+    "development": {
+     "n": 3,
+     "bias": -0.4776383463541662,
+     "rmse": 4.632292705248081,
+     "sd": 5.643137068668452
+    },
+    "confirmatory": {
+     "n": 3,
+     "bias": -3.816700108846028,
+     "rmse": 3.8299161736274807,
+     "sd": 0.38934209151094873
+    }
+   },
+   "phaco alone": {
+    "all": {
+     "n": 2,
+     "bias": 5.995571708679199,
+     "rmse": 6.062745262165845,
+     "sd": 1.272792206135786
+    },
+    "development": {
+     "n": 1,
+     "bias": 6.895571708679199,
+     "rmse": 6.895571708679199,
+     "sd": 0.0
+    },
+    "confirmatory": {
+     "n": 1,
+     "bias": 5.0955717086791985,
+     "rmse": 5.0955717086791985,
+     "sd": 0.0
+    }
+   },
+   "scaffold": {
+    "all": {
+     "n": 6,
+     "bias": -6.004621346791584,
+     "rmse": 6.030056151508306,
+     "sd": 0.6060689782504821
+    },
+    "development": {
+     "n": 3,
+     "bias": -6.042162831624349,
+     "rmse": 6.0738429317509945,
+     "sd": 0.7587848269292928
+    },
+    "confirmatory": {
+     "n": 3,
+     "bias": -5.96707986195882,
+     "rmse": 5.985949082735737,
+     "sd": 0.5816498200511159
+    }
+   },
+   "trabeculotomy arc": {
+    "all": {
+     "n": 1,
+     "bias": -3.0668365478515636,
+     "rmse": 3.0668365478515636,
+     "sd": 0.0
+    },
+    "development": null,
+    "confirmatory": {
+     "n": 1,
+     "bias": -3.0668365478515636,
+     "rmse": 3.0668365478515636,
+     "sd": 0.0
+    }
+   }
+  }
+ },
+ "rosenquist_v7": {
+  "7": {
+   "30": 44.32047643892302,
+   "120": 75.46884455536585
+  },
+  "7_facility": {
+   "30": 21.74881405456979,
+   "120": 52.33481160270203
+  },
+  "25": {
+   "30": 41.62196994695884,
+   "120": 74.90215091478376
+  },
+  "25_facility": {
+   "30": 19.438807499033572,
+   "120": 50.3662217568997
+  }
+ },
+ "toris_v7": {
+  "1_stent": 68.87944608386547,
+  "2_stent": 108.17462867564522,
+  "hydrus": 106.44226321319749
+ },
+ "toris_config_facilities_v7": {
+  "baseline": 0.27935743816495745,
+  "hydrus": 0.5299799039872229
+ }
+}

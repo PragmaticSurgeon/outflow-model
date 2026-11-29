@@ -148,6 +148,40 @@ function recordAgreement(storage) {
   try { storage.setItem(AGREEMENT_KEY, "agreed"); } catch (e) { /* session-only by design */ }
 }
 
+/* ================= Theme (dark mode) ================= */
+/* A local display preference only: kept on this device, never sent
+   anywhere. Defaults to light; the toggle is manual and does not
+   follow the operating-system preference. */
+const THEME_KEY = "outflowExplorerTheme";
+function storedTheme(storage) {
+  try { return storage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
+  catch (e) { return "light"; }
+}
+function nextTheme(current) { return current === "dark" ? "light" : "dark"; }
+function recordTheme(storage, theme) {
+  try { storage.setItem(THEME_KEY, theme); } catch (e) { /* display still switches for this page view */ }
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  }
+}
+function initTheme() {
+  let theme = storedTheme(window.localStorage);
+  applyTheme(theme);
+  const btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      theme = nextTheme(theme);
+      recordTheme(window.localStorage, theme);
+      applyTheme(theme);
+    });
+  }
+}
+
 /* ================= Browser wiring ================= */
 const PEARLS = [
   "Distal share sets the ceiling: 180 degrees of ablation reaches a 15 mmHg target up to a distal share of about 32 percent, and an 18 mmHg target up to about 42 percent. These are ordering boundaries and upper bounds, not promises for an individual eye.",
@@ -278,13 +312,13 @@ function initGate() {
   document.getElementById("reviewBtn").addEventListener("click", () => show(gate));
 }
 if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", initGate);
+  document.addEventListener("DOMContentLoaded", () => { initTheme(); initGate(); });
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    DISTAL_SWEEP, ARC_POINTS, VALIDATION, AGREEMENT_KEY,
+    DISTAL_SWEEP, ARC_POINTS, VALIDATION, AGREEMENT_KEY, THEME_KEY,
     interpSweep, interpArcLow, planEstimateReference, adjustEstimate,
     plausibleRange, crossingShare, classifyRegime, sectorHypothesisText,
-    gateState, recordAgreement
+    gateState, recordAgreement, storedTheme, nextTheme, recordTheme
   };
 }

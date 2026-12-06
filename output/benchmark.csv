@@ -1,0 +1,17 @@
+id,name,role,class,month,baseline,observed,predicted,predicted_minus_observed
+C1,HORIZON Phaco alone,historical control,phaco alone,24,25.4,20.1,22.94792011781736,2.8479201178173597
+C2,iStent inject pivotal Phaco alone,historical control,phaco alone,24,24.5,19.1,22.233152795094483,3.1331527950944817
+V1,GEMINI OMNI-360/180,benchmark,canaloplasty combo,12,23.8,15.6,12.366959206113362,-3.2330407938866372
+V2,HORIZON Hydrus+Phaco,benchmark,scaffold,24,25.5,17.9,13.893758718042951,-4.006241281957047
+V4,COMPARE Hydrus (standalone),benchmark,scaffold,12,27.5,17.3,14.110903638228287,-3.189096361771714
+V9,ROMEO OMNI G1 (>18),benchmark,canaloplasty combo,12,21.8,15.6,12.177675723391488,-3.422324276608512
+V10,ROMEO OMNI G2 (<=18),benchmark,canaloplasty combo,12,15.4,13.9,11.8698287271651,-2.0301712728349006
+N1,HYDRUS II Hydrus+CS (12m),benchmark,scaffold,12,26.3,16.6,13.931505938590814,-2.668494061409188
+N2,HYDRUS II CS alone (12m),benchmark,phaco alone,12,26.6,17.4,23.88857156427742,6.4885715642774215
+N3,HYDRUS II Hydrus+CS (24m),benchmark,scaffold,24,26.3,16.9,13.931505938590814,-2.968494061409185
+N4,HYDRUS II CS alone (24m),benchmark,phaco alone,24,26.6,19.2,23.88857156427742,4.688571564277421
+N5,Ivantis head-to-head Hydrus+CE (12m),benchmark,scaffold,12,25.6,16.9,13.898659804886169,-3.00134019511383
+N7,Ivantis head-to-head Hydrus+CE (24m),benchmark,scaffold,24,25.6,18.1,13.898659804886169,-4.201340195113833
+N10,GEMINI 2 extension OMNI+phaco (24m),benchmark,canaloplasty combo,24,23.1,16.7,12.34091498789847,-4.359085012101529
+N11,GEMINI 2 extension OMNI+phaco (36m),benchmark,canaloplasty combo,36,23.1,16.3,12.34091498789847,-3.9590850121015304
+N15,VENICE STREAMLINE+phaco (6m),benchmark,canaloplasty combo,6,24.86,16.52,22.073015572301905,5.553015572301906

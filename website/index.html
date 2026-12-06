@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two-ring outflow scenarios</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gate.css"><script defer src="scenarios.js"></script><script defer src="explorer.js"></script><script defer src="gate.js"></script></head><body>
+
+<button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+
+<!-- ============ DISCLAIMER GATE ============ -->
+<section id="gate" class="gate" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <header class="gate-head">
+      <p class="kicker">Lin Lab &middot; Gavin Herbert Eye Institute, UC Irvine</p>
+      <h1 id="gate-title">Outflow Decision Explorer</h1>
+      <p class="gate-subtitle">Disclaimer and Terms of Use</p>
+    </header>
+    <div class="gate-body">
+      <p class="gate-intro">Please read this disclaimer carefully before using this tool.</p>
+      <div class="gate-sections">
+        <section class="gate-section">
+          <h3>Research and educational tool</h3>
+          <p>This platform is a research and
+          educational tool based on a published mathematical model of human conventional
+          aqueous outflow (a one-dimensional, two-ring network model of trabecular meshwork
+          ablation and canaloplasty-type canal procedures). It is provided for research and
+          educational purposes only.</p>
+        </section>
+        <section class="gate-section">
+          <h3>Not a medical device</h3>
+          <p>This tool is not a medical device. It has
+          not been reviewed, cleared, or approved by the U.S. Food and Drug Administration or
+          any other regulatory body.</p>
+        </section>
+        <section class="gate-section">
+          <h3>Not medical advice</h3>
+          <p>This tool does not provide medical advice,
+          diagnosis, or treatment recommendations, and it is not a substitute for the
+          independent clinical judgment of a qualified physician. Surgical decisions must be
+          made by the treating clinician on the basis of the individual patient's examination
+          and circumstances.</p>
+        </section>
+        <section class="gate-section">
+          <h3>Model estimates with stated error bounds</h3>
+          <p>All outputs are model
+          estimates, not predictions for any individual patient. Model v8 was compared with
+          14 clinical observations from published studies: the root mean square error was
+          4.01&nbsp;mmHg and the bias (model minus observed) was &minus;1.45&nbsp;mmHg. These
+          figures summarize the comparison between the model and published data. The model
+          supports the <em>ordering</em> of surgical choices, not absolute intraocular
+          pressure prediction. Outputs must not be used for
+          patient-specific decisions or for counselling individual patients.</p>
+        </section>
+        <section class="gate-section">
+          <h3>No patient data</h3>
+          <p>Do not enter any patient data, including any
+          information that could identify an individual patient, into this tool. The inputs
+          are generic model parameters only. This tool collects no user data.</p>
+        </section>
+        <section class="gate-section">
+          <h3>Scope</h3>
+          <p>The model addresses trabecular ablation arcs and
+          canaloplasty-type canal procedures only. Focal trabecular bypass stents are outside
+          its scope and are not modelled.</p>
+        </section>
+        <section class="gate-section">
+          <h3>Use at your own discretion</h3>
+          <p>By clicking &ldquo;I Agree&rdquo; you
+          acknowledge that you have read and understood this disclaimer and that any use of
+          this tool is at your own professional discretion and risk.</p>
+        </section>
+      </div>
+      <div class="gate-actions">
+        <button id="agreeBtn" class="btn btn-primary" type="button">I Agree</button>
+        <button id="declineBtn" class="btn btn-ghost" type="button">Decline</button>
+      </div>
+    </div>
+    <footer class="gate-foot">
+      <p class="copyright">&copy; 2026 Ken Y. Lin, MD, PhD. All rights reserved.<br>
+      The model, its content, and this tool may not be reproduced, distributed, or
+      redistributed in whole or in part without the prior written permission of the
+      copyright holder.</p>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ DECLINED STATE ============ -->
+<section id="declined" class="declined" hidden>
+  <div class="gate-card gate-card-narrow">
+    <header class="gate-head">
+      <p class="kicker">Lin Lab &middot; Gavin Herbert Eye Institute, UC Irvine</p>
+      <p class="gate-subtitle">Access not accepted</p>
+    </header>
+    <div class="gate-body">
+      <p>You have declined the disclaimer, so the tool is not available. If you wish to
+      reconsider, you may return to the disclaimer.</p>
+      <div class="gate-actions">
+        <button id="reconsiderBtn" class="btn btn-primary" type="button">Return to Disclaimer</button>
+      </div>
+    </div>
+    <footer class="gate-foot">
+      <p class="copyright">&copy; 2026 Ken Y. Lin, MD, PhD. All rights reserved.</p>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ TOOL ============ -->
+<main id="tool" hidden>
+<header><p>Outflow model <span id="version"></span> · Research use</p><h1>Two-ring outflow scenarios</h1><p>Compare simulated pressure after trabecular ablation and canal dilation on five collector maps. The index is calculated by changing distal conductance at a reference pressure of 15 mmHg. Its value in a patient is unknown.</p></header>
+<section aria-label="Scenario settings" class="settings"><label>Distal index scenario<select id="scenario"><option value="">Unknown · show all six</option></select></label><label>IOP target (mmHg)<input id="target" type="number" min="5" max="45" step="0.01" value="15"></label><label>Phacoemulsification<select id="phaco"><option value="alone">Without phaco</option><option value="phaco">With phaco</option></select></label></section>
+<p id="summary" aria-live="polite"></p><div id="output"></div>
+<footer><h2>How to read these scenarios</h2><p>The trabecular factor was fitted to an untreated IOP of 24 mmHg before distal conductance was reduced. Each scenario lists the resulting untreated pressure. All pressures come from solved cases. A count of maps reaching target describes these five maps only. The two status labels express target attainment of the median across maps.</p><p>The modeled procedures here cover specified arcs of ablation and dilation. Focal stents, alternative operations, medication changes, healing and decisions about repeat surgery are outside this explorer.</p><p><button id="reviewBtn" class="btn btn-ghost btn-small" type="button">Review Disclaimer</button></p></footer>
+</main></body></html>

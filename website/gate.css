@@ -1,0 +1,56 @@
+/* Disclaimer gate and dark-mode toggle, carried over from the v7 site (styles.css).
+   Loaded after style.css. In light mode the explorer keeps the colours of style.css. */
+:root{
+  --ink:#1c2733; --muted:#5a6a78; --line:#d7dee5; --bg:#f4f6f8; --card:#ffffff;
+  --accent:#0f5e6e; --on-accent:#fff; --accent2:#e8f2f4;
+  --foot-bg:#f7f9fa; --shadow:0 18px 50px rgba(15,40,55,.16),0 3px 10px rgba(15,40,55,.08);
+}
+:root[data-theme="dark"]{
+  --ink:#e8eff5; --muted:#a3b5c2; --line:#374956; --bg:#0c1218; --card:#182430;
+  --accent:#63c7dc; --on-accent:#04222b; --accent2:#1e3542;
+  --foot-bg:#121c26; --shadow:0 18px 50px rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.4);
+}
+[hidden]{display:none !important}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.copyright{font-size:12.5px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.btn{border-radius:8px;padding:11px 22px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.theme-toggle{position:fixed;top:14px;right:14px;z-index:1000;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ghost{background:transparent}
+.btn-small{padding:6px 14px;font-size:13px}
+/* Gate */
+.gate,.declined{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px 48px;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;overflow:hidden;box-shadow:var(--shadow)}
+.gate-card-narrow{max-width:560px}
+.gate-head{background:var(--accent2);border-bottom:1px solid var(--line);padding:26px 36px 20px;max-width:none}
+.gate-head h1{font-family:inherit;font-weight:700;font-size:27px;line-height:1.5;margin:0 0 2px}
+.gate-head>.kicker{color:var(--muted);font-weight:400}
+.gate-subtitle{font-size:18px;font-weight:700;color:var(--accent);margin:2px 0 0}
+.gate-body{padding:22px 36px 28px}
+.declined .gate-body>p{margin:1em 0}
+.gate-intro{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.gate-sections{display:flex;flex-direction:column;gap:18px}
+.gate-section{margin:0}
+.gate-section h3{font-size:16px;color:var(--accent);margin:0 0 5px;letter-spacing:.01em}
+.gate-section p{margin:0;font-size:14.5px}
+.gate-actions{display:flex;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.gate-actions .btn-primary{padding:12px 30px}
+.gate-foot{background:var(--foot-bg);border-top:1px solid var(--line);padding:14px 36px 18px;margin-top:0;max-width:none}
+.gate-foot .copyright{margin:0;border-top:none;padding-top:0}
+@media (max-width:640px){
+  .gate,.declined{padding:20px 10px 32px}
+  .gate-head{padding:20px 20px 16px}
+  .gate-body{padding:18px 20px 22px}
+  .gate-foot{padding:12px 20px 16px}
+  .gate-actions .btn{flex:1 1 auto;text-align:center}
+}
+/* Explorer in dark mode */
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] #tool>header>p:first-child{color:var(--accent)}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] #summary{background:var(--accent2)}
+:root[data-theme="dark"] section.results{border-top-color:var(--line)}
+:root[data-theme="dark"] table{background:var(--card)}
+:root[data-theme="dark"] th,:root[data-theme="dark"] td{border-bottom-color:var(--line)}
+:root[data-theme="dark"] thead{background:var(--accent2);color:var(--ink)}

@@ -1,12 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outflow Decision Explorer — Lin Lab (Research Tool)</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two-ring outflow scenarios</title><link rel="stylesheet" href="website/style.css"><link rel="stylesheet" href="website/gate.css"><script defer src="website/scenarios.js"></script><script defer src="website/explorer.js"></script><script defer src="website/gate.js"></script></head><body>
 
 <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
 
@@ -46,11 +39,12 @@
         <section class="gate-section">
           <h3>Model estimates with stated error bounds</h3>
           <p>All outputs are model
-          estimates, not predictions for any individual patient. The model's validation is
-          exploratory: across 15 held-out published trial arms within its scope, its estimates
-          carried a bias of &minus;2.73&nbsp;mmHg and a root mean square error of
-          5.16&nbsp;mmHg, and it supports the <em>ordering</em> of surgical choices, not
-          absolute intraocular pressure prediction. Outputs must not be used for
+          estimates, not predictions for any individual patient. Model v8 was compared with
+          14 clinical observations from published studies: the root mean square error was
+          4.01&nbsp;mmHg and the bias (model minus observed) was &minus;1.45&nbsp;mmHg. These
+          figures summarize the comparison between the model and published data. The model
+          supports the <em>ordering</em> of surgical choices, not absolute intraocular
+          pressure prediction. Outputs must not be used for
           patient-specific decisions or for counselling individual patients.</p>
         </section>
         <section class="gate-section">
@@ -108,134 +102,8 @@
 
 <!-- ============ TOOL ============ -->
 <main id="tool" hidden>
-  <header class="tool-head">
-    <div>
-      <p class="kicker">Lin Lab &middot; Research tool</p>
-      <h1>Outflow Decision Explorer</h1>
-      <p class="sub">A regime-and-ordering explorer for trabecular ablation and
-      canaloplasty planning, built on the two-ring model of human conventional outflow.
-      It shows which regime an assumed outflow pattern falls in, which surgical lever
-      gains in that regime, and when to stop escalating. It does
-      <strong>not</strong> predict an individual patient's pressure.</p>
-    </div>
-    <div class="error-badge" role="note">
-      <strong>Validation (exploratory, in-scope)</strong>
-      <span>Bias &minus;2.73 mmHg &middot; RMSE 5.16 mmHg &middot; 15 held-out arms</span>
-      <span>Supports ordering of choices, not absolute IOP prediction.</span>
-    </div>
-  </header>
-
-  <div class="layout">
-    <form id="inputs" class="panel" autocomplete="off">
-      <h2>Inputs</h2>
-
-      <label class="field">
-        <span>Baseline IOP (mmHg) <em>model reference eye: 24</em></span>
-        <input type="number" id="baseline" min="10" max="45" step="0.5" value="24">
-      </label>
-
-      <label class="field">
-        <span>Target IOP (mmHg)</span>
-        <input type="number" id="target" min="8" max="30" step="0.5" value="15">
-      </label>
-
-      <label class="field">
-        <span>Assumed distal resistance share (%)</span>
-        <input type="range" id="share" min="15" max="60" step="0.5" value="30">
-        <span class="field-note"><output id="shareOut">30%</output> &mdash; a model variable
-        (the emergent distal share of total outflow resistance). It has <strong>no direct
-        preoperative measurement</strong>; explore the range to see which regime each
-        assumption produces. Healthy-eye value in the model: 38%. Reference surgical
-        eye: 18.6%.</span>
-      </label>
-
-      <label class="field check">
-        <input type="checkbox" id="phaco">
-        <span>Combined phacoemulsification <em>(model facility multiplier &times;1.21, from tonography)</em></span>
-      </label>
-
-      <fieldset class="field">
-        <legend>Planned procedure (in scope: ablation / canaloplasty)</legend>
-        <label class="field">
-          <span>Ablation arc (degrees)</span>
-          <input type="range" id="arc" min="0" max="360" step="10" value="180">
-          <span class="field-note"><output id="arcOut">180&deg;</output></span>
-        </label>
-        <label class="field check">
-          <input type="checkbox" id="split">
-          <span>Split arc (three separated arcs of equal total width)</span>
-        </label>
-        <label class="field check">
-          <input type="checkbox" id="visco">
-          <span>Add canaloplasty / viscodilation</span>
-        </label>
-        <label class="field">
-          <span>Viscodilation arc (degrees)</span>
-          <input type="range" id="viscoArc" min="0" max="360" step="10" value="360">
-          <span class="field-note"><output id="viscoArcOut">360&deg;</output></span>
-        </label>
-      </fieldset>
-
-      <fieldset class="field">
-        <legend>Sector grades by quadrant &mdash; hypothesis input</legend>
-        <p class="hyp-note"><strong>Unvalidated hypothesis.</strong> These grades record
-        the proposed 0&ndash;3 deep episcleral hyperemia and provocative reflux scores.
-        They change only the hypothesis text shown on the right. They do
-        <strong>not</strong> change any numeric output: the sector sign was not tested by
-        the model's trial-arm validation and is a hypothesis for prospective study, not a
-        validated rule. Grade key: 0 = clear aqueous vein dominant / reflux brisk;
-        3 = blood-filled, no clearing, no reflux. Prostaglandin analogs and rho-kinase
-        inhibitors cause hyperemia themselves and confound the sign.</p>
-        <div id="sectorGrid"></div>
-      </fieldset>
-    </form>
-
-    <section class="panel results" aria-live="polite">
-      <h2>Regime</h2>
-      <p id="regimeBox" class="regime"></p>
-      <p id="futilityBox" class="futility" hidden></p>
-
-      <h2>Plan comparison (model estimates)</h2>
-      <p class="range-note">Each row is a model estimate in the reference framing, with
-      the plausible range implied by the model's validation error (bias &minus;2.73 mmHg,
-      RMSE 5.16 mmHg). Ranges overlap by design: read the <em>ordering</em> and the
-      regime, not a single number. Estimates are rescaled in proportion to the baseline
-      IOP entered; the underlying model runs are for the reference eye at 24 mmHg, and
-      that rescaling is an approximation, not a patient-level prediction.</p>
-      <table id="planTable">
-        <thead><tr><th>Plan</th><th>Model estimate (mmHg)</th><th>Plausible range (mmHg)</th><th>Estimate meets target?</th></tr></thead>
-        <tbody></tbody>
-      </table>
-
-      <h2>Clinical pearls (surviving heuristics only)</h2>
-      <ol id="pearls" class="pearls"></ol>
-
-      <h2>Sector hypothesis (unvalidated)</h2>
-      <p id="sectorText" class="sector-text"></p>
-
-      <h2>Data provenance</h2>
-      <p class="prov">All numbers come from the model of record (v7) as reported in the
-      accompanying manuscript and its heuristics document: the distal-share sweep
-      (emergent distal share against median post-treatment IOP over five collector maps),
-      the arc-saturation curve at 18.6% distal share, and the staged-policy comparison.
-      Model v7's headline values are numerically identical to the v6 run except the
-      scaffold facility gain. Focal trabecular bypass stents are outside the model's
-      scope and do not appear. The canal scaffold is not offered as a plan: it is the
-      model's weakest class (bias about &minus;6 mmHg, its modelled effect running
-      through a single inlet node), and its absolute estimates are unreliable.</p>
-    </section>
-  </div>
-
-  <footer class="tool-foot">
-    <p>Research and educational tool only. Not a medical device. Not medical advice.
-    Model estimates carry the error bounds shown above and must not be used for
-    patient-specific decisions or counselling. Do not enter patient data.</p>
-    <p>&copy; 2026 Ken Y. Lin, MD, PhD. All rights reserved. The model, its content, and
-    this tool may not be reproduced or redistributed without permission.</p>
-    <p><button id="reviewBtn" class="btn btn-ghost btn-small" type="button">Review Disclaimer</button></p>
-  </footer>
-</main>
-
-<script src="app.js"></script>
-</body>
-</html>
+<header><p>Outflow model <span id="version"></span> · Research use</p><h1>Two-ring outflow scenarios</h1><p>Compare simulated pressure after trabecular ablation and canal dilation on five collector maps. The index is calculated by changing distal conductance at a reference pressure of 15 mmHg. Its value in a patient is unknown.</p></header>
+<section aria-label="Scenario settings" class="settings"><label>Distal index scenario<select id="scenario"><option value="">Unknown · show all six</option></select></label><label>IOP target (mmHg)<input id="target" type="number" min="5" max="45" step="0.01" value="15"></label><label>Phacoemulsification<select id="phaco"><option value="alone">Without phaco</option><option value="phaco">With phaco</option></select></label></section>
+<p id="summary" aria-live="polite"></p><div id="output"></div>
+<footer><h2>How to read these scenarios</h2><p>The trabecular factor was fitted to an untreated IOP of 24 mmHg before distal conductance was reduced. Each scenario lists the resulting untreated pressure. All pressures come from solved cases. A count of maps reaching target describes these five maps only. The two status labels express target attainment of the median across maps.</p><p>The modeled procedures here cover specified arcs of ablation and dilation. Focal stents, alternative operations, medication changes, healing and decisions about repeat surgery are outside this explorer.</p><p><button id="reviewBtn" class="btn btn-ghost btn-small" type="button">Review Disclaimer</button></p></footer>
+</main></body></html>

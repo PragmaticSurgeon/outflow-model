@@ -1,146 +1,84 @@
-# Outflow Decision Explorer — Lin Lab Research Tool
+# Two-ring outflow model v8
 
-A static, single-page web platform built from the two-ring model of human
-conventional outflow (model of record: v7). It is a **regime-and-ordering
-explorer** for trabecular ablation and canaloplasty planning. It is not a
-medical device, it does not predict any individual patient's pressure, and it
-must not be used for patient-specific decisions or counselling.
+Analysis archive accompanying manuscript v21 by Kyrillos Gendy and Ken Y. Lin. Both authors reviewed and approved the manuscript, the supplement and the archive `Outflow_v8_v21.zip` on December 5, 2026. Model v8 is the version that belongs to the approved manuscript. The public v7 snapshot underlying this revision is `f2ffc639512020e2d1d35b7a2ba60d14d579f47d` in [PragmaticSurgeon/outflow-model](https://github.com/PragmaticSurgeon/outflow-model/tree/f2ffc639512020e2d1d35b7a2ba60d14d579f47d/code).
 
-© 2026 Ken Y. Lin, MD, PhD. All rights reserved. The model, its content, and
-this tool may not be reproduced or redistributed without permission.
+© 2026 Ken Y. Lin, MD, PhD. All rights reserved. The model, its content, and this tool may not be reproduced or redistributed without permission.
 
-## Contents
+## What this repository holds
+
+- `Outflow_v8_v21.zip` is the approved archive, unchanged. Its SHA-256 is `6DE7DFEF4555ED5A3DF77847D3A51EB47D57050D16E0984C51C80CE5A87DF7F4`. `manuscript_v21.docx` and `supplement_v21.docx` are the same files as the ones inside it.
+- The v8 files (`analysis/`, `figures/`, `input/`, `output/`, `paper/`, `website/`, `index.html`, `reproduce.py`, `requirements.txt` and the two Word documents) are the extracted contents of that ZIP. Seven files differ from it. `website/index.html` and `index.html` open on the disclaimer gate and carry the dark-mode toggle of the v7 site. `website/gate.css` and `website/gate.js` are new. `analysis/render.py` writes the two new asset paths into the root page. `analysis/verify.py` checks the gate on both pages. `README.md` is this file. Every other v8 file is byte-identical to its ZIP entry.
+- `app.js`, `styles.css` and `code/` are the v7 release, unchanged from the commit above. They are kept for reference and the v8 pages do not load them. The v7 page and the v7 README, which `index.html` and `README.md` replace, remain available at that commit.
+
+## Open the results
+
+- `manuscript_v21.docx` is the revised English paper and includes four regenerated figures. `supplement_v21.docx` contains the clinical comparison rows, responder results, default scenarios, matched calibration test and dilation sensitivity.
+- Open `index.html` at the repository root or `website/index.html` in a browser. All assets are local. Both pages show the Disclaimer and Terms of Use first. I Agree opens the explorer for the current tab session and Decline keeps it closed. Unknown distal index shows all six scenarios. Selecting a scenario compares seven procedures for the chosen target and phaco setting. The tool does not accept patient identifiers. The pages inside the ZIP are the same explorer without the gate.
+- `input/clinical_arms.csv` contains all 33 original record identifiers with their status and source notes. `output/benchmark.csv` contains the 14 evaluated records and two historical controls. The `maps` arrays in `output/results.json` give each individual run used for the pressure benchmark. Related arms and repeat visits share study families.
+- `figures/` contains four PNGs. `output/results.json` is the common numerical source for the figures, both Word documents and `website/scenarios.js`. Figure 4 distinguishes the historical controls from the pressure benchmark.
+
+## Reproduce
+
+Use Python 3.12 in a fresh virtual environment. In a terminal at the repository root, or at the root of the extracted ZIP, run the following commands with that interpreter.
+
+~~~shell
+python -m pip install -r requirements.txt
+python reproduce.py
+~~~
+
+The full build recalculates the hydraulic solutions and rewrites the output tables, figures, website data and Word documents. The scripts resolve paths relative to themselves. The original submission files and GitHub access are unnecessary. To recheck the existing outputs, run `python analysis/verify.py`. An optional additional check, `node analysis/verify_site.js`, exercises the actual explorer decision logic.
+
+Test environment: Python 3.12.14, NumPy 2.3.5, SciPy 1.16.3, Matplotlib 3.10.7 and python-docx 1.2.0. Fixed seeds identify synthetic maps. Compare numerical results with a floating-point tolerance across platforms. Word package timestamps can differ. The full build was also repeated on Python 3.15.2 with NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and python-docx 1.2.0, because the pinned versions in `requirements.txt` are not published for Python 3.15. All 1,805 numerical values in `output/results.json` agreed within 2 × 10⁻¹³.
+
+## Changes affecting interpretation
+
+1. The hydraulic solver now enforces nodal and whole-network flow balance along with the imposed inflow condition. The healthy calibration fits both targets simultaneously. Baseline fits require a bracketed solution. An independent fixed-point absolute-pressure calculation checks an ablation case using the same anatomy.
+2. Ablation uses fractional coverage at angular cell boundaries, including overlapping or split arcs. The equivalent total angle is exact under mesh refinement. This affects comparisons with earlier numerical audits using binary masks.
+3. All clinical summaries are recomputed from the revised ledger. Two historical controls and 16 focal-stent records remain separate. V11 retains its inherited numbers solely as a source-tracing record and is excluded from every scored result. Reinstate it only after identifying the exact cohort, procedure, medication state, time point and primary table or figure.
+4. The manuscript reports the six-level interpolation, map-specific ranges, within-map differences, and sensitivity to the assumed dilation operator. Both the reference sweep and a sweep refitted to matched actual preoperative IOP are available. The two sweeps answer different questions. A separate same-target experiment changes canal stiffness while refitting both healthy targets and each preoperative IOP. This can reverse target attainment near 15 mmHg.
+5. For the clinical benchmark, the error convention is predicted minus observed. The 14 observations yield RMSE 4.00620 mmHg and mean error −1.45061 mmHg. In the randomized HYDRUS II comparison the direction is correct but the modeled pressure contrast is substantially larger than observed. The clinical data do not determine a personalized threshold.
+6. The explorer uses unrounded per-map results for both target indicators. The figure interpolates between snapshots. The explorer displays only solved reference snapshots. Neither workflow estimates an individual patient's distal index.
+
+## Analysis files
 
 | File | Purpose |
-|---|---|
-| `index.html` | The page: disclaimer gate, declined state, and the tool. |
-| `app.js` | All logic: embedded published model tables, interpolation, regime classification, gate handling. Vanilla JavaScript, no dependencies. |
-| `styles.css` | Styling. No external fonts, images, or requests of any kind. |
-| `test_platform.js` | Node verification suite (gate logic, published check points, sector-grade isolation). Run: `node test_platform.js`. |
-| `README.md` | This file. |
-| `PLATFORM_NOTES.md` | Mapping of each manuscript platform claim to what the built platform actually does. |
+| --- | --- |
+| analysis/model.py | Anatomy, conductances, pressure and flow boundaries, solver, calibration, procedures and original perturbation designs |
+| analysis/run.py | Reference and matched-baseline sweeps, same-target calibration, adapted mesh, clinical scoring and orchestration |
+| analysis/sensitivity.py | Dilation grid, reduced canal coupling and one-at-a-time perturbations |
+| analysis/render.py | Regenerate all four figures, the benchmark CSV, the explorer data and the root page from saved results |
+| analysis/verify.py | Independently solve one hydraulic witness, recalculate a crossing and the benchmark errors, compare embedded figures and website data, check the disclaimer gate on both pages |
+| analysis/verify_site.js | Exercise the JavaScript target classification across 504 combinations |
+| paper/ | Manuscript and supplement build scripts, retained author metadata, prior equations and reference strings |
+| website/ | Explorer page and logic (`index.html`, `explorer.js`, `style.css`), scenario data written by `analysis/render.py` (`scenarios.js`), disclaimer gate and dark-mode toggle (`gate.css`, `gate.js`) |
 
-The platform functions fully offline. It makes no network requests, loads no
-external resources, sets no cookies, and collects no user data.
+## Website
 
-## How to open it locally
+The root `index.html` and `website/index.html` both open the v8 explorer and use the same unrounded scenario arrays. `analysis/render.py` writes the root page from `website/index.html`, so edit only the latter. For the existing GitHub Pages site served from the repository root, the root `index.html` and its `website/` assets belong in the same commit as the analysis, inputs and reproduction materials.
 
-Open `index.html` in any modern browser (double-click the file, or serve the
-folder, e.g. `python3 -m http.server` inside this folder and visit
-`http://localhost:8000`). Keep `index.html`, `app.js`, and `styles.css`
-together in the same folder.
+The disclaimer gate, the declined notice, the Review Disclaimer button and the dark-mode toggle are carried over from the v7 site. The gate paragraph on model estimates now describes v8: the comparison covered 14 clinical observations, with RMSE 4.01 mmHg and bias −1.45 mmHg, and the paragraph states that these figures summarize the comparison between the model and published data. `analysis/verify.py` checks those three figures against `output/results.json`. Agreement is kept in `sessionStorage` for the tab session and the theme choice in `localStorage`. Nothing is transmitted.
 
-You will land on the disclaimer gate first (see below). Click **I Agree** to
-enter the tool.
+Record the new public commit permalink in the paper once that revision exists. After the site is deployed, check there that the header shows v8 and that the median maximal-procedure pressure in the third standalone scenario is above a 15.02-mmHg target and below a 15.03-mmHg target.
 
-## The disclaimer gate
+## Changes since manuscript v20
 
-The page always opens on a legal disclaimer screen before any tool access.
-The disclaimer states that the tool is a research and educational tool based
-on a published mathematical model; that it is not a medical device; that it
-does not provide medical advice and is not a substitute for clinical judgment;
-that its outputs are model estimates with stated error bounds (exploratory
-validation: bias −2.73 mmHg, RMSE 5.16 mmHg, in-scope) and must not be used
-for patient-specific decisions or counselling; that no patient data should be
-entered; and that use is at the clinician's own professional discretion.
+The hydraulic parameters and clinical observations are unchanged from v8-rc1. Figure 2 labels and defines the septal-baffle sensitivity. Table S3 lists all four Figure 1 curves. The sector experiment retains edge-level diagnostic summaries in output/results.json under sector_partition. The code checks hydraulic power balance across the distal network and verifies the conductance-weighted pressure gradients that account for the effect of the nasal collector lesion. The manuscript and supplement cite all supplementary tables and distinguish the within-map arc contrast from subtracting two across-map medians.
 
-- **I Agree** records the agreement in `sessionStorage` only and reveals the
-  tool. The record lasts for the browser session (tab) only: closing the tab
-  or starting a new session re-presents the gate. Nothing is written to
-  `localStorage`, no cookie is set, and nothing is transmitted anywhere.
-- **Decline** leaves the tool inaccessible and shows a brief closed message
-  with an option to return to the disclaimer. Nothing is recorded.
-- A **Review Disclaimer** button in the tool footer re-displays the gate text
-  without clearing the session agreement.
+## Changes since v8-rc2
 
-The copyright notice (© 2026 Ken Y. Lin, MD, PhD. All rights reserved, with a
-no-reproduction line) appears on the gate, on the declined screen, and in the
-tool footer.
+The hydraulic code, parameters, clinical observations, figures and numerical results are unchanged from v8-rc2. The version label in `output/results.json` and `website/scenarios.js` is now v8. `input/v7_matched_predictions.csv` now holds the v7 predictions. The rc2 package held the v6-calibration predictions from `code/expanded_validation_results.json` under the v7 label and reported 5.37326 and −2.66160 mmHg. The manuscript and supplement build scripts now produce the current author text. This includes the description of the historical controls and the HORIZON comparison record, the limitation on the distal resistance partition, a Clinical pearls section and an abstract sentence whose figures are read from `output/results.json`, citation ranges, and the reordered supplement sections. `analysis/verify.py` accepts citation ranges.
 
-## What the tool does
+## Checks performed for this release
 
-Inputs: baseline IOP, target IOP, an assumed distal resistance share (a model
-variable with no direct preoperative measurement, explored as a range),
-combined phacoemulsification, the planned in-scope procedure (ablation arc,
-contiguous or split, canaloplasty/viscodilation toggle and arc), and sector
-grades by quadrant.
+These checks were run on December 5, 2026 on Windows 11 with Python 3.15.2, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and python-docx 1.2.0.
 
-Outputs: the regime classification (TM-sufficient / distal regime / futility
-zone) for the reference-eye framing, a futility warning when the target is
-unreachable in scope, a side-by-side comparison of six plans (the chosen plan,
-180°, 270°, split 3×60°, 180° + viscodilation, and the maximal in-scope
-option) as model estimates with plausible ranges derived from the validation
-error, the five clinical pearls that survived validation, and the sector
-hypothesis text.
+1. `python analysis/verify.py` passed on the repository files and on a fresh extraction of `Outflow_v8_v21.zip`.
+2. `python reproduce.py` in a clean copy of the repository files completed with 8,433 hydraulic solves. All 1,805 numerical values in `output/results.json` agreed with the shipped file within 2 × 10⁻¹³. The text of both rebuilt Word documents equalled the shipped documents, and the rebuilt root `index.html` equalled the shipped page.
+3. `python analysis/compare_versions.py` gave RMSE 5.28115 mmHg and mean error −2.70720 mmHg for v7, and 4.00620 mmHg and −1.45061 mmHg for v8.
+4. Every v8 file other than the seven listed above was compared byte for byte with its entry in `Outflow_v8_v21.zip`. The v7 files were compared with their git blob hashes at the parent commit.
+5. Both entry pages were served locally and opened in a browser in a fresh session. Decline showed the closed notice. Return to Disclaimer returned to the gate. I Agree opened the explorer, with v8 in the header and six scenarios. Review Disclaimer returned to the gate. The dark-mode toggle switched the gate and the explorer.
+6. The 504 procedure and target combinations of `analysis/verify_site.js` were evaluated inside both loaded pages with the explorer's own functions, not with Node.js. All agreed, and the median maximal-procedure result in the third standalone scenario switched between the 15.02-mmHg and 15.03-mmHg targets.
 
-Design rules enforced in code and covered by tests:
+## Same-observation comparison with v7
 
-- **No single-number patient prediction.** Every estimate is shown with its
-  validation-error range and labelled a model estimate.
-- **Sector grades never touch the numbers.** Hyperemia/reflux grades change
-  only the hypothesis text, which is labelled "Hypothesis only (unvalidated)"
-  throughout. The sector sign was not tested by the trial-arm validation.
-- **Scope.** Only ablation arcs and canaloplasty appear. Focal stents are out
-  of scope; the canal scaffold is deliberately not offered as a plan because
-  it is the model's weakest class (bias about −6 mmHg).
-
-## Data provenance
-
-All numbers are interpolated from the published model-of-record (v7) result
-tables in `~/workspace/outflow-model/v6/HEURISTICS_v14.md` (v7 headline values
-are numerically identical to the v6 run except the scaffold facility gain):
-
-- the distal-share sweep (Heuristic 1 table: emergent distal share vs median
-  post-treatment IOP over five collector maps, reference eye at 24 mmHg);
-- the arc-saturation curve at 18.6% distal share (Heuristic 3);
-- the split-arc advantage at 180 total degrees (0.33 mmHg, 3×60 vs
-  contiguous);
-- the phaco facility multiplier ×1.21 (Alaghband 2018 tonographic ratio, as
-  used in model v7), applied as EVP + (IOP − EVP)/1.21;
-- validation error: bias −2.73 mmHg, RMSE 5.16 mmHg (`v7_validation_results.json`,
-  15 held-out in-scope arms, exploratory).
-
-Two labelled approximations: estimates are rescaled in proportion to the
-baseline IOP entered (the model runs are for the reference eye at 24 mmHg),
-and intermediate arcs/shares are linearly interpolated between published
-table points. Both are stated on the page.
-
-## Verification
-
-`node test_platform.js` — 24 checks, all passing: gate state machine with a
-session-storage stub (fresh session gated, agree persists for the session
-only, new session re-gated, decline records nothing); the three published
-check points (sufficiency crossing near 31–32% and the printed "up to about
-32%" rule for the 15 mmHg target; futility crossing 37.6% ≈ 37%; arc marginal
-gains 1.74 > 0.69 > 0.31 mmHg); exact reproduction of published table anchors
-through the plan estimator; viscodilation benefit below the 1.5 mmHg threshold
-at every swept share; and byte-identical numeric outputs regardless of sector
-grades.
-
-Browser wiring was additionally exercised with a DOM-stub smoke test
-(16 checks: gate → decline → reconsider → agree → tool render → futility
-warning at 50% share → grade changes alter text only → review disclaimer).
-Headless screenshots could not be produced in the build environment (the
-available Chromium is policy-restricted and refuses headless startup), so
-visual proofing should be done on first open in a regular browser.
-
-## Deployment to the Lin Lab site (later, approval-gated)
-
-**Do not deploy without Kenny's explicit approval.** The Lin Lab site
-(lin.hs.uci.edu) is approval-gated: audit first, no changes without approval.
-When approval is given:
-
-1. Copy `index.html`, `app.js`, and `styles.css` to the approved location on
-   the site (a dedicated page/subdirectory for the tool, e.g.
-   `lin.hs.uci.edu/outflow-explorer/`). No server-side components are needed;
-   the site only has to serve three static files.
-2. Verify on the **public** page, not in the editor preview: the Lin Lab
-   front end is known to strip some elements from Custom HTML blocks, so
-   confirm the gate, both buttons, the sliders, and the results table all
-   render and respond on the live page. If the platform strips the markup,
-   host the three files as plain static files outside the CMS block system
-   instead.
-3. Replace the manuscript's platform URL placeholder with the live URL only
-   after the public page is verified working.
-4. Re-run `node test_platform.js` against the deployed copies if any file was
-   edited during deployment.
+Run `python analysis/compare_versions.py` to compare unweighted errors on the same 14 aggregate observations. The three columns in `input/v7_matched_predictions.csv` retain the arm ID, observed pressure and full 24-map v7 prediction (`pred_v7`) from `code/v7_validation_results.json` at the public parent commit cited above. The check joins the rows by ID and requires the observed pressure to match exactly. RMSE changed from 5.28115 to 4.00620 mmHg and mean predicted-minus-observed error from −2.70720 to −1.45061 mmHg. The originally reported 15-row error (RMSE 5.16 mmHg, mean error −2.73 mmHg) used these 14 observations plus V11. This comparison includes all numerical changes between versions.

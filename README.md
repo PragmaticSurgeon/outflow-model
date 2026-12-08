@@ -2,7 +2,17 @@
 
 Analysis archive accompanying manuscript v21 by Kyrillos Gendy and Ken Y. Lin. Both authors reviewed and approved the manuscript, the supplement and the archive `Outflow_v8_v21.zip` on December 5, 2026. Model v8 is the version that belongs to the approved manuscript. The public v7 snapshot underlying this revision is `f2ffc639512020e2d1d35b7a2ba60d14d579f47d` in [PragmaticSurgeon/outflow-model](https://github.com/PragmaticSurgeon/outflow-model/tree/f2ffc639512020e2d1d35b7a2ba60d14d579f47d/code).
 
-© 2026 Ken Y. Lin, MD, PhD. All rights reserved. The model, its content, and this tool may not be reproduced or redistributed without permission.
+## Licenses
+
+The model and explorer source code are released under the [MIT License](LICENSE). Copyright © 2026 Ken Y. Lin, MD, PhD.
+
+The authors release the following supporting data under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Cite Kyrillos Gendy and Ken Y. Lin, the model version, and the source studies identified in the ledger.
+
+- `input/clinical_arms.csv` (S1 Dataset)
+- `output/benchmark.csv` (S2 Dataset)
+- `output/results.json` (S3 Dataset)
+
+These grants also apply to the corresponding files in the approved archive. The source publications retain their own terms.
 
 ## What this repository holds
 
